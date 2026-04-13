@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Game Loader</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+    }
+
+    input, button {
+      margin: 5px;
+      padding: 8px;
+    }
+
+    #popup {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+    }
+
+    #popupContent {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 900px;
+      height: 600px;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    #closeBtn {
+      position: absolute;
+      top: 5px;
+      right: 10px;
+      background: red;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>Game Loader</h2>
+
+<!-- FILE LOADER -->
+<input type="file" id="fileInput" accept=".html">
+<button onclick="loadFile()">Load File</button>
+
+<br><br>
+
+<!-- LINK LOADER -->
+<input type="text" id="urlInput" placeholder="Enter game URL">
+<button onclick="loadURL()">Load Link</button>
+
+<div id="popup">
+  <div id="popupContent">
+    <button id="closeBtn" onclick="closePopup()">X</button>
+    <iframe id="frame"></iframe>
+  </div>
+</div>
+
+<script>
+function openPopup(src) {
+  document.getElementById("frame").src = src;
+  document.getElementById("popup").style.display = "block";
+}
+
+function loadFile() {
+  const file = document.getElementById("fileInput").files[0];
+
+  if (!file) {
+    alert("Select a file first!");
+    return;
+  }
+
+  const fileURL = URL.createObjectURL(file);
+  openPopup(fileURL);
+}
+
+function loadURL() {
+  let url = document.getElementById("urlInput").value;
+
+  if (!url) {
+    alert("Enter a URL!");
+    return;
+  }
+
+  if (!url.startsWith("http")) {
+    url = "https://" + url;
+  }
+
+  openPopup(url);
+}
+
+function closePopup() {
+  document.getElementById("popup").style.display = "none";
+  document.getElementById("frame").src = "";
+}
+</script>
+
+</body>
+</html>
